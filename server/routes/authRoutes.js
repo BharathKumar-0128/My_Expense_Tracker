@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 const express = require("express");
 const { verifyOtp } = require("../controllers/authController");
 const { protect } = require("../middleware/authMiddleware");
@@ -26,5 +27,26 @@ router.post("/upload-image", upload.single("image"), (req, res) => {
   console.log("Uploaded image URL: ",imageUrl);
   res.status(200).json({ imageUrl });
 });
+=======
+const express = require('express');
+const router = express.Router();
+const { 
+  register, 
+  verifyOTP, 
+  login, 
+  getMe, 
+  resendOTP 
+} = require('../controllers/authController');
+const { protect } = require('../middleware/authMiddleware');
+
+// Public routes
+router.post('/register', register);
+router.post('/verify-otp', verifyOTP);
+router.post('/login', login);
+router.post('/resend-otp', resendOTP);
+
+// Protected routes
+router.get('/me', protect, getMe);
+>>>>>>> 9bf6e17 (Initial commit - Expense Tracker)
 
 module.exports = router;
